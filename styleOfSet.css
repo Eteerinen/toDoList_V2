@@ -1,0 +1,10 @@
+#ul_plans {
+	list-style: none;
+	font-family: "Abadi MT", "Segoe UI", Tahoma, Arial, sans-serif;
+	color: #002f6c;
+	font-size: 48px;
+}
+#ul_plans input[type="checkbox"] {
+    width: 40px;
+    height: 40px;
+}

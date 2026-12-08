@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<link rel="stylesheet" href="styleOfSet.css">
+		<meta charset="utf-8">
+		<title>To Do List</title>
+	</head>
+	<body>
+		<h1>To Do List — Version 2</h1>
+		<div id="div_body">
+			<ul id="ul_plans"></ul>
+		</div>
+		<script>
+			const divBody = document.getElementById("div_body");
+			const ulPlans = document.getElementById("ul_plans");
+			
+			let stringOfPlans = "";
+			fetch("plans.txt")
+				.then(res => res.text())
+				.then(text => {
+					stringOfPlans = text;
+					const textArray = stringOfPlans.split("/");		// Remove "/"
+					const cleanedArray = textArray.map(s => s.trim());		// Remove "/n"
+					console.log(cleanedArray);
+					for (let i = 0; i < cleanedArray.length; i++) {
+						const liChild = document.createElement("li");
+						const checkBox = document.createElement("input");
+						checkBox.type = "checkbox";
+						liChild.appendChild(checkBox);
+						liChild.appendChild(document.createTextNode(cleanedArray[i]));
+						ulPlans.appendChild(liChild);					}
+				});
+				// Data couldn't be used outside fetch
+				console.log("Example" + stringOfPlans);		// "Example" + ""
+		</script>
+	</body>
+</html>
