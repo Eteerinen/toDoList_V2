@@ -1,3 +1,13 @@
+label {
+	font-size: 64px;
+	font-family: "Abadi MT", "Segoe UI", Tahoma, Arial, sans-serif;
+	color: #002f6c;
+}
+#current_date {
+	font-size: 32px;
+	font-family: "Abadi MT", "Segoe UI", Tahoma, Arial, sans-serif;
+	color: #002f6c;
+}
 #ul_plans {
 	list-style: none;
 	font-family: "Abadi MT", "Segoe UI", Tahoma, Arial, sans-serif;

@@ -6,13 +6,12 @@
 		<title>To Do List</title>
 	</head>
 	<body>
-		<h1>To Do List — Version 2</h1>
-		<div id="div_body">
-			<ul id="ul_plans"></ul>
-		</div>
+		<label>To Do List</label>
+		<div id="current_date"></div>
+		<ul id="ul_plans"></ul>
 		<script>
-			const divBody = document.getElementById("div_body");
 			const ulPlans = document.getElementById("ul_plans");
+			const currentDate = document.getElementById("current_date");
 			
 			let stringOfPlans = "";
 			fetch("plans.txt")
@@ -26,9 +25,32 @@
 						const liChild = document.createElement("li");
 						const checkBox = document.createElement("input");
 						checkBox.type = "checkbox";
+						checkBox.style.marginRight = "20px";
 						liChild.appendChild(checkBox);
-						liChild.appendChild(document.createTextNode(cleanedArray[i]));
-						ulPlans.appendChild(liChild);					}
+						liChild.appendChild(document.createTextNode(cleanedArray[i]))
+						ulPlans.appendChild(liChild);
+						
+						let hasCompleted = false;
+						checkBox.addEventListener("change", () => {
+							if(!hasCompleted) {
+								hasCompleted = true;
+							}else {
+								hasCompleted = false;
+							}		
+							if(hasCompleted) {
+								liChild.style.color = "gray";
+								// Don't reuse "", using '' instead
+								liChild.style.textDecoration = 'line-through';
+							}else {
+								liChild.style.color = "#002F6C";
+								liChild.style.textDecoration = 'none';
+							}
+						});
+					}
+					// Add current time
+					const today = new Date().toString().slice(0, 24);
+					console.log(today);		// new Date().toString().slice(0, 24);
+					currentDate.textContent = today;
 				});
 				// Data couldn't be used outside fetch
 				console.log("Example" + stringOfPlans);		// "Example" + ""
