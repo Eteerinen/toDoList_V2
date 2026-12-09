@@ -26,6 +26,11 @@
 						const checkBox = document.createElement("input");
 						checkBox.type = "checkbox";
 						checkBox.style.marginRight = "20px";
+						if (i % 2 === 0) {
+							liChild.style.backgroundColor = "#D4E4EF";
+						}else {
+							liChild.style.backgroundColor = "#8AABD9";
+						}
 						liChild.appendChild(checkBox);
 						liChild.appendChild(document.createTextNode(cleanedArray[i]))
 						ulPlans.appendChild(liChild);
